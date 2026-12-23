@@ -147,9 +147,83 @@ ol.steps li{margin-bottom:8px}
 #print-area table{font-size:12px}
 #print-area th,#print-area td{border:1px solid #bbb;padding:5px 6px}
 #print-area .sign{display:flex;justify-content:space-between;margin-top:26px;font-size:12px}
+
+/* ===== auth ===== */
+.auth-wrap{position:fixed;inset:0;background:linear-gradient(160deg,#0f766e,#0a4f4a 70%,#083f3b);display:flex;align-items:center;justify-content:center;padding:18px;z-index:90;overflow:auto}
+.auth-card{background:#fff;border-radius:18px;padding:22px 18px;width:100%;max-width:420px;box-shadow:0 18px 50px rgba(0,0,0,.25);margin:auto}
+.auth-card .logo{width:54px;height:54px;border-radius:16px;background:var(--green-l);display:grid;place-items:center;font-size:26px;margin:0 auto 10px}
+.auth-card h2{text-align:center;font-size:18px;margin-bottom:4px}
+.auth-card .sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:16px}
+.auth-card .field{margin-bottom:12px}
+.auth-card .btn{width:100%;justify-content:center;padding:12px;margin-top:6px}
+.auth-err{background:var(--red-l);color:var(--red);border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:10px;display:none}
+.auth-err.on{display:block}
+.code-box{background:#0f2b29;color:#7ff0dd;border-radius:12px;padding:14px;text-align:center;font-size:26px;letter-spacing:6px;font-weight:800;direction:ltr;margin:10px 0}
+.auth-link{display:block;text-align:center;margin-top:12px;color:var(--green-d);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
+.user-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+/* permissions */
+body.perm-add #kpis,body.perm-add #demo-note,body.perm-add .toolbar,body.perm-add .tbl-wrap,body.perm-add .cards{display:none!important}
+body.perm-add nav.tabs button:not([data-tab="vols"]):not([data-tab="help"]){display:none}
+body.perm-add #btn-backup-top{display:none}
+.addonly{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center;box-shadow:var(--shadow);margin-bottom:12px}
+body.perm-add .addonly{display:block}
+body.perm-view .need-write{display:none!important}
+body.perm-view .eval-scroll input[type=number],body.perm-view #score-list input{background:#f2f5f6;border-color:#e3e9ec;color:#33414a}
+.perm-note{background:#eef4f3;border:1px solid #cfe3df;color:#2d504b;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}
 </style>
 </head>
 <body>
+<div class="auth-wrap" id="auth">
+  <!-- إنشاء حساب المدير أول مرة -->
+  <div class="auth-card" id="auth-setup" style="display:none">
+    <div class="logo">🤝</div>
+    <h2>متطوعين حياة كريمة – حي غرب 2027</h2>
+    <div class="sub">أول مرة تفتح البرنامج: اعمل حساب المدير</div>
+    <div class="auth-err" id="setup-err"></div>
+    <div class="field"><label for="s-name">اسمك</label><input id="s-name" type="text" placeholder="مثال: كامل السيد"></div>
+    <div class="field"><label for="s-user">اسم الحساب</label><input id="s-user" type="text" value="admin" dir="ltr"></div>
+    <div class="field"><label for="s-pass">كلمة السر</label><input id="s-pass" type="password" placeholder="4 حروف أو أرقام على الأقل"></div>
+    <div class="field"><label for="s-pass2">كلمة السر تاني</label><input id="s-pass2" type="password"></div>
+    <button class="btn primary" id="btn-setup">إنشاء الحساب</button>
+  </div>
+
+  <!-- كود الاسترجاع -->
+  <div class="auth-card" id="auth-code" style="display:none">
+    <div class="logo">🔑</div>
+    <h2>كود الاسترجاع</h2>
+    <div class="sub">اكتب الكود ده في مكان آمن. لو نسيت كلمة السر هتحتاجه عشان ترجع تدخل.</div>
+    <div class="code-box" id="recovery-code">------</div>
+    <p class="muted" style="font-size:12px;text-align:center">الكود مش هيتعرض تاني، بس ممكن تغيّر كلمة السر من جوّه البرنامج في أي وقت.</p>
+    <button class="btn primary" id="btn-code-done">حفظت الكود — يلا ندخل</button>
+  </div>
+
+  <!-- تسجيل الدخول -->
+  <div class="auth-card" id="auth-login" style="display:none">
+    <div class="logo">🤝</div>
+    <h2>متطوعين حياة كريمة – حي غرب 2027</h2>
+    <div class="sub">سجّل الدخول عشان تكمل</div>
+    <div class="auth-err" id="login-err"></div>
+    <div class="field"><label for="l-user">اسم الحساب</label><input id="l-user" type="text" dir="ltr"></div>
+    <div class="field"><label for="l-pass">كلمة السر</label><input id="l-pass" type="password"></div>
+    <button class="btn primary" id="btn-login">دخول</button>
+    <span class="auth-link" id="link-forgot">نسيت كلمة السر؟</span>
+  </div>
+
+  <!-- استرجاع -->
+  <div class="auth-card" id="auth-forgot" style="display:none">
+    <div class="logo">🔑</div>
+    <h2>استرجاع كلمة السر</h2>
+    <div class="sub">اكتب كود الاسترجاع اللي ظهر وقت إنشاء الحساب</div>
+    <div class="auth-err" id="forgot-err"></div>
+    <div class="field"><label for="f-user">اسم الحساب</label><input id="f-user" type="text" dir="ltr"></div>
+    <div class="field"><label for="f-code">كود الاسترجاع</label><input id="f-code" type="text" inputmode="numeric" dir="ltr" maxlength="8"></div>
+    <div class="field"><label for="f-pass">كلمة السر الجديدة</label><input id="f-pass" type="password"></div>
+    <button class="btn primary" id="btn-forgot">تغيير كلمة السر</button>
+    <span class="auth-link" id="link-back">رجوع للدخول</span>
+  </div>
+</div>
+
+<div id="app" hidden>
 <header class="top">
   <div class="wrap">
     <div class="brand">
@@ -160,8 +234,10 @@ ol.steps li{margin-bottom:8px}
       </div>
     </div>
     <div class="top-actions">
+      <span class="user-chip" id="user-chip">—</span>
+      <button class="btn ghost" id="btn-logout">خروج</button>
       <button class="btn ghost" id="btn-backup-top">⬇️ نسخة احتياطية</button>
-      <button class="btn" id="btn-add-top">＋ متطوع جديد</button>
+      <button class="btn need-write" id="btn-add-top">＋ متطوع جديد</button>
     </div>
   </div>
 </header>
@@ -172,6 +248,7 @@ ol.steps li{margin-bottom:8px}
     <button data-tab="eval">التقييم الشهري</button>
     <button data-tab="summary">الملخص والإحصائيات</button>
     <button data-tab="settings">النسخ والإعدادات</button>
+    <button data-tab="users" class="need-admin" style="display:none">المستخدمين</button>
     <button data-tab="help">تعليمات</button>
   </div>
 </nav>
@@ -181,6 +258,11 @@ ol.steps li{margin-bottom:8px}
   <!-- ===== المتطوعين ===== -->
   <section class="view on" id="view-vols">
     <div class="kpis" id="kpis"></div>
+    <div id="perm-note"></div>
+    <div class="addonly">
+      <p style="margin:0 0 10px;color:#42525c">صلاحيتك إضافة متطوعين بس. اضغط الزرار تحت وسجّل بيانات المتطوع.</p>
+      <button class="btn primary" id="btn-add-only">＋ إضافة متطوع</button>
+    </div>
     <div id="demo-note"></div>
     <div class="toolbar">
       <input type="search" id="q" placeholder="ابحث بالاسم أو الرقم القومي أو الموبايل…">
@@ -257,13 +339,24 @@ ol.steps li{margin-bottom:8px}
 
   <!-- ===== الإعدادات ===== -->
   <section class="view" id="view-settings">
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-h"><h2>حسابي</h2></div>
+      <div class="card-b">
+        <p class="muted" style="margin-top:0" id="my-account-line"></p>
+        <div class="grid2">
+          <div class="field"><label for="mp-cur">كلمة السر الحالية</label><input id="mp-cur" type="password"></div>
+          <div class="field"><label for="mp-new">كلمة السر الجديدة</label><input id="mp-new" type="password"></div>
+        </div>
+        <button class="btn line" id="btn-my-pass">تغيير كلمة السر</button>
+      </div>
+    </div>
     <div class="card">
       <div class="card-h"><h2>النسخة الاحتياطية</h2></div>
       <div class="card-b">
         <p class="muted" style="margin-top:0">نزّل ملف نسخة احتياطية كل فترة. البيانات محفوظة على الجهاز ده بس، فلو مسحت بيانات المتصفح بتروح — الملف ده بيرجّعها.</p>
         <div class="toolbar" style="margin-bottom:0">
           <button class="btn primary" id="btn-backup">⬇️ تنزيل نسخة احتياطية</button>
-          <button class="btn line" id="btn-restore">⬆️ استرجاع من ملف</button>
+          <button class="btn line need-admin" id="btn-restore">⬆️ استرجاع من ملف</button>
           <input type="file" accept="application/json,.json" class="file-in" id="file-restore">
         </div>
       </div>
@@ -283,9 +376,40 @@ ol.steps li{margin-bottom:8px}
       <div class="card-b">
         <p class="muted" style="margin-top:0" id="demo-count-line"></p>
         <div class="toolbar" style="margin-bottom:0">
-          <button class="btn danger" id="btn-del-demo">🗑️ امسح البيانات التجريبية</button>
-          <button class="btn line" id="btn-add-demo">＋ رجّع الـ30 اسم التجريبيين</button>
+          <button class="btn danger need-admin" id="btn-del-demo">🗑️ امسح البيانات التجريبية</button>
+          <button class="btn line need-admin" id="btn-add-demo">＋ رجّع الـ30 اسم التجريبيين</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المستخدمين ===== -->
+  <section class="view" id="view-users">
+    <div class="card">
+      <div class="card-h"><h2>المستخدمين والصلاحيات</h2></div>
+      <div class="card-b">
+        <div class="perm-note">الأدمن بس هو اللي بيضيف الحسابات ويوزّع الصلاحيات. الحسابات والبيانات على الجهاز ده بس.</div>
+        <div class="tbl-wrap" style="box-shadow:none">
+          <table><thead><tr><th>الاسم</th><th>اسم الحساب</th><th>الصلاحية</th><th style="width:230px">إجراءات</th></tr></thead>
+          <tbody id="tbody-users"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-h"><h2>إضافة مستخدم</h2></div>
+      <div class="card-b">
+        <div class="grid2">
+          <div class="field"><label for="u-name">الاسم</label><input id="u-name" type="text" placeholder="اسم الشخص"></div>
+          <div class="field"><label for="u-user">اسم الحساب</label><input id="u-user" type="text" dir="ltr" placeholder="مثال: ahmed"></div>
+          <div class="field"><label for="u-pass">كلمة السر</label><input id="u-pass" type="text" dir="ltr" placeholder="4 حروف أو أرقام على الأقل"></div>
+          <div class="field"><label for="u-perm">الصلاحية</label><select id="u-perm">
+            <option value="edit">تعديل وإضافة وحذف (كل حاجة)</option>
+            <option value="view">مشاهدة بس</option>
+            <option value="add">إضافة متطوعين بس</option>
+            <option value="admin">أدمن</option>
+          </select></div>
+        </div>
+        <button class="btn primary" id="btn-add-user" style="margin-top:6px">＋ إضافة المستخدم</button>
       </div>
     </div>
   </section>
@@ -309,8 +433,10 @@ ol.steps li{margin-bottom:8px}
     </div>
   </section>
 
-  <div class="foot">نسخة 1 · متطوعين حياة كريمة – حي غرب 2027 · يعمل بدون إنترنت</div>
+  <div class="foot">نسخة 2 · متطوعين حياة كريمة – حي غرب 2027 · يعمل بدون إنترنت</div>
 </main>
+
+</div><!-- /app -->
 
 <!-- modal -->
 <div class="modal" id="modal">
@@ -384,6 +510,7 @@ function load(){
   try{var raw=localStorage.getItem(KEY);if(raw){state=JSON.parse(raw);}}catch(e){state=null;}
   if(!state||!state.volunteers){state={volunteers:[],shiakhas:DEF_SHIAKHAS.slice(),updatedAt:Date.now(),seeded:true};seedDemo();save();}
   if(!state.shiakhas||!state.shiakhas.length)state.shiakhas=DEF_SHIAKHAS.slice();
+  if(!Array.isArray(state.users))state.users=[];
 }
 function save(){state.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert('مش قادر أحفظ — مساحة التخزين مليانة أو المتصفح في وضع خاص.');}}
 function seedDemo(){
@@ -401,6 +528,7 @@ function showTab(name){
   if(name==='summary')renderSummary();
   if(name==='eval')renderEval();
   if(name==='settings')renderSettings();
+  if(name==='users')renderUsers();
 }
 
 /* ===== فلاتر ===== */
@@ -455,7 +583,7 @@ function renderVols(){
       '<td>'+esc(v.shiakha||'—')+'</td>'+
       '<td><span class="badge '+gradeClass(a)+'">'+(a==null?'—':ar(a))+'</span></td>'+
       '<td class="muted" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(v.notes||'')+'</td>'+
-      '<td><div class="row-actions"><button class="btn line sm" data-edit="'+v.id+'">تعديل</button><button class="btn danger sm" data-del="'+v.id+'">حذف</button></div></td>'+
+      '<td><div class="row-actions need-write"><button class="btn line sm" data-edit="'+v.id+'">تعديل</button><button class="btn danger sm" data-del="'+v.id+'">حذف</button></div></td>'+
     '</tr>';
   }).join('');
 
@@ -464,7 +592,7 @@ function renderVols(){
     return '<div class="vcard"><div class="t"><span class="nm">'+esc(v.name)+'</span><span class="badge '+gradeClass(a)+'">'+(a==null?'—':ar(a))+'</span></div>'+
       '<div class="meta"><span class="chip grey">'+esc(v.role||'—')+'</span><span>'+esc(v.shiakha||'')+'</span><span class="num" style="direction:ltr">'+esc(v.phone||'')+'</span>'+(v.demo?'<span class="chip demo">تجريبي</span>':'')+'</div>'+
       '<div class="meta muted" style="direction:ltr;justify-content:flex-end">'+esc(v.nid)+'</div>'+
-      '<div class="acts"><button class="btn line sm" data-edit="'+v.id+'">تعديل</button><button class="btn danger sm" data-del="'+v.id+'">حذف</button></div></div>';
+      '<div class="acts need-write"><button class="btn line sm" data-edit="'+v.id+'">تعديل</button><button class="btn danger sm" data-del="'+v.id+'">حذف</button></div></div>';
   }).join('');
   bindDemoButtons();
 }
@@ -474,6 +602,7 @@ function bindDemoButtons(){
   var d2=$('#btn-del-demo-2');if(d2)d2.onclick=delDemo;
 }
 function delVol(id){
+  if(!can('write'))return;
   var v=state.volunteers.find(function(x){return x.id===id;});if(!v)return;
   if(!confirm('تحذف «'+v.name+'»؟ البيانات بتاعته والتقييم هيتمسحوا.'))return;
   state.volunteers=state.volunteers.filter(function(x){return x.id!==id;});save();renderVols();
@@ -497,6 +626,8 @@ function fillSelects(){
   $('#f-shiakha').innerHTML='<option value="">كل الشياخات</option>'+state.shiakhas.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
 }
 function openModal(id){
+  if(id&&!can('write'))return;
+  if(!id&&!can('add'))return;
   editingId=id||null;
   $('#m-title').textContent=id?'تعديل متطوع':'متطوع جديد';
   var v=id?state.volunteers.find(function(x){return x.id===id;}):null;
@@ -515,6 +646,7 @@ function setErr(field,msg){var f=$('#fld-'+field);f.classList.add('err');if(msg)
 
 function submitVol(ev){
   ev.preventDefault();
+  if(!can('add'))return;
   $$('.field').forEach(function(f){f.classList.remove('err');});
   var name=$('#i-name').value.trim();
   var nid=$('#i-nid').value.replace(/[^0-9]/g,'');
@@ -547,7 +679,7 @@ function renderEval(){
   $('#eval-body').innerHTML=state.volunteers.map(function(v,i){
     var a=avgOf(v);
     var cells=v.scores.map(function(s,j){
-      return '<td><input type="number" min="0" max="10" step="0.5" data-score="'+v.id+'" data-m="'+j+'" value="'+(s==null?'':s)+'"></td>';
+      return '<td><input type="number" min="0" max="10" step="0.5" data-score="'+v.id+'" data-m="'+j+'" value="'+(s==null?'':s)+'"'+(can('write')?'':' readonly')+'></td>';
     }).join('');
     var cnt=v.scores.filter(function(x){return x!=null&&x!=='';}).length;
     return '<tr><td class="muted">'+ar(i+1)+'</td><td style="white-space:nowrap"><b>'+esc(v.name)+'</b></td><td><span class="chip grey">'+esc(v.role||'—')+'</span></td>'+cells+
@@ -559,11 +691,12 @@ function renderEval(){
   $$('#month-pick button').forEach(function(b){b.onclick=function(){evalMonth=+b.dataset.m;renderEval();};});
   $('#score-list').innerHTML=state.volunteers.map(function(v){
     var s=v.scores[evalMonth];
-    return '<div class="score-row"><span class="nm">'+esc(v.name)+'</span><span class="chip grey">'+esc(v.role||'')+'</span><input type="number" min="0" max="10" step="0.5" data-score="'+v.id+'" data-m="'+evalMonth+'" value="'+(s==null?'':s)+'"></div>';
+    return '<div class="score-row"><span class="nm">'+esc(v.name)+'</span><span class="chip grey">'+esc(v.role||'')+'</span><input type="number" min="0" max="10" step="0.5" data-score="'+v.id+'" data-m="'+evalMonth+'" value="'+(s==null?'':s)+'"'+(can('write')?'':' readonly')+'></div>';
   }).join('');
   $$('#score-list input').forEach(function(inp){inp.onchange=onScore;});
 }
 function onScore(e){
+  if(!can('write'))return;
   var inp=e.target, id=inp.dataset.score, m=+inp.dataset.m;
   var v=state.volunteers.find(function(x){return x.id===id;});if(!v)return;
   var raw=inp.value.trim();
@@ -632,6 +765,7 @@ function renderSettings(){
     if(used&&!confirm('فيه '+used+' متطوع في «'+name+'». هتفضل مسجلة عندهم بس مش هتظهر في القايمة. أكمل؟'))return;
     state.shiakhas.splice(i,1);save();fillSelects();renderSettings();
   };});
+  if(currentUser&&$('#my-account-line'))$('#my-account-line').textContent='انت داخل باسم: '+(currentUser.name||'')+' ('+currentUser.username+') · الصلاحية: '+PERM_LABEL[currentUser.perm];
   var dc=demoCount();
   $('#demo-count-line').textContent=dc?('فيه '+dc+' اسم تجريبي حالياً.'):'مفيش بيانات تجريبية — البرنامج فاضي للبيانات الحقيقية.';
 }
@@ -764,9 +898,207 @@ function init(){
   };
   $('#btn-del-demo').onclick=delDemo;
   $('#btn-add-demo').onclick=addDemo;
+  $('#btn-logout').onclick=function(){if(confirm('تخرج من البرنامج؟'))logout();};
+  $('#btn-add-only').onclick=function(){openModal(null);};
+  $('#btn-setup').onclick=doSetup;
+  $('#btn-code-done').onclick=function(){$('#l-user').value=state.users[0]?state.users[0].username:'';authShow('auth-login');};
+  $('#btn-login').onclick=doLogin;
+  $('#l-pass').onkeydown=function(e){if(e.key==='Enter')doLogin();};
+  $('#link-forgot').onclick=function(){$('#forgot-err').classList.remove('on');authShow('auth-forgot');};
+  $('#link-back').onclick=function(){authShow('auth-login');};
+  $('#btn-forgot').onclick=doForgot;
+  $('#btn-add-user').onclick=addUser;
+  $('#btn-my-pass').onclick=changeMyPass;
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+  bootAuth();
 }
 document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
+<script>
+/* ===== الحسابات والصلاحيات (محلي على الجهاز) ===== */
+var SESSION_KEY='hk_vol_session_v1';
+var currentUser=null;
+var PERM_LABEL={admin:'أدمن',edit:'تعديل كامل',view:'مشاهدة بس',add:'إضافة بس'};
+
+function can(x){
+  var p=currentUser?currentUser.perm:'view';
+  if(p==='admin')return true;
+  if(x==='users')return false;
+  if(x==='write')return p==='edit';
+  if(x==='add')return p==='edit'||p==='add';
+  if(x==='read')return p!=='add';
+  return false;
+}
+async function sha256(str){
+  try{
+    if(window.crypto&&crypto.subtle){
+      var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+      return Array.prototype.map.call(new Uint8Array(d),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+    }
+  }catch(e){}
+  var h=5381;for(var i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))|0;}
+  return 'x'+(h>>>0).toString(16);
+}
+function rnd(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
+function newRecoveryCode(){return String(Math.floor(100000+Math.random()*900000));}
+
+function authShow(which){
+  $('#auth').style.display='flex';
+  $('#app').hidden=true;
+  ['auth-setup','auth-code','auth-login','auth-forgot'].forEach(function(id){$('#'+id).style.display=(id===which?'':'none');});
+}
+function authHide(){$('#auth').style.display='none';$('#app').hidden=false;}
+
+function bootAuth(){
+  if(!state.users||!state.users.length){authShow('auth-setup');return;}
+  var sid=localStorage.getItem(SESSION_KEY);
+  var u=sid?state.users.find(function(x){return x.id===sid;}):null;
+  if(u){enterApp(u);}else{authShow('auth-login');}
+}
+function enterApp(u){
+  currentUser=u;
+  authHide();
+  applyPerm();
+  showTab('vols');
+  renderVols();renderEval();renderSummary();renderSettings();renderUsers();
+}
+function applyPerm(){
+  var p=currentUser.perm;
+  document.body.classList.remove('perm-add','perm-view','perm-edit','perm-admin');
+  document.body.classList.add('perm-'+p);
+  $('#user-chip').textContent=(currentUser.name||currentUser.username)+' · '+PERM_LABEL[p];
+  $$('.need-admin').forEach(function(el){el.style.display=p==='admin'?'':'none';});
+  $$('.need-write').forEach(function(el){el.style.display=(p==='admin'||p==='edit')?'':'none';});
+  var msg='';
+  if(p==='view')msg='صلاحيتك: مشاهدة بس — مفيش إضافة أو تعديل أو حذف.';
+  if(p==='add')msg='صلاحيتك: إضافة متطوعين بس.';
+  $('#perm-note').innerHTML=msg?('<div class="perm-note">'+msg+'</div>'):'';
+  renderVols();renderEval();
+}
+function logout(){
+  localStorage.removeItem(SESSION_KEY);
+  currentUser=null;
+  $('#l-user').value='';$('#l-pass').value='';
+  authShow('auth-login');
+}
+
+/* --- إنشاء حساب المدير --- */
+async function doSetup(){
+  var name=$('#s-name').value.trim(), user=$('#s-user').value.trim(), p1=$('#s-pass').value, p2=$('#s-pass2').value;
+  var err=$('#setup-err');
+  function fail(m){err.textContent=m;err.classList.add('on');}
+  err.classList.remove('on');
+  if(!name)return fail('اكتب اسمك');
+  if(user.length<3)return fail('اسم الحساب 3 حروف على الأقل');
+  if(p1.length<4)return fail('كلمة السر 4 حروف أو أرقام على الأقل');
+  if(p1!==p2)return fail('كلمتين السر مش زي بعض');
+  var salt=rnd();
+  state.users=[{id:uid(),username:user.toLowerCase(),name:name,salt:salt,hash:await sha256(p1+salt),perm:'admin',createdAt:Date.now()}];
+  var code=newRecoveryCode(),rsalt=rnd();
+  state.recovery={username:user.toLowerCase(),salt:rsalt,hash:await sha256(code+rsalt)};
+  save();
+  $('#recovery-code').textContent=code;
+  authShow('auth-code');
+}
+
+/* --- دخول --- */
+async function doLogin(){
+  var user=$('#l-user').value.trim().toLowerCase(), pass=$('#l-pass').value;
+  var err=$('#login-err');err.classList.remove('on');
+  function fail(m){err.textContent=m;err.classList.add('on');}
+  if(!user||!pass)return fail('اكتب اسم الحساب وكلمة السر');
+  var u=state.users.find(function(x){return x.username===user;});
+  if(!u)return fail('اسم الحساب أو كلمة السر غلط');
+  var h=await sha256(pass+u.salt);
+  if(h!==u.hash)return fail('اسم الحساب أو كلمة السر غلط');
+  localStorage.setItem(SESSION_KEY,u.id);
+  $('#l-pass').value='';
+  enterApp(u);
+}
+
+/* --- استرجاع --- */
+async function doForgot(){
+  var user=$('#f-user').value.trim().toLowerCase(), code=$('#f-code').value.trim(), pass=$('#f-pass').value;
+  var err=$('#forgot-err');err.classList.remove('on');
+  function fail(m){err.textContent=m;err.classList.add('on');}
+  if(!state.recovery)return fail('مفيش كود استرجاع محفوظ على الجهاز ده');
+  if(user!==state.recovery.username)return fail('اسم الحساب غلط');
+  if(pass.length<4)return fail('كلمة السر الجديدة 4 حروف أو أرقام على الأقل');
+  var h=await sha256(code+state.recovery.salt);
+  if(h!==state.recovery.hash)return fail('كود الاسترجاع غلط');
+  var u=state.users.find(function(x){return x.username===user;});
+  if(!u)return fail('الحساب مش موجود');
+  u.salt=rnd();u.hash=await sha256(pass+u.salt);save();
+  alert('اتغيّرت كلمة السر. سجّل الدخول بكلمة السر الجديدة.');
+  authShow('auth-login');
+  $('#l-user').value=user;
+}
+
+/* --- إدارة المستخدمين --- */
+function renderUsers(){
+  var tb=$('#tbody-users');if(!tb)return;
+  if(!currentUser||currentUser.perm!=='admin'){tb.innerHTML='';return;}
+  tb.innerHTML=state.users.map(function(u){
+    var me=u.id===currentUser.id;
+    return '<tr><td><b>'+esc(u.name||'—')+'</b>'+(me?' <span class="chip">انت</span>':'')+'</td>'+
+      '<td class="num">'+esc(u.username)+'</td>'+
+      '<td><span class="chip grey">'+PERM_LABEL[u.perm]+'</span></td>'+
+      '<td><div class="row-actions">'+
+        '<button class="btn line sm" data-perm="'+u.id+'">تغيير الصلاحية</button>'+
+        '<button class="btn line sm" data-pass="'+u.id+'">كلمة سر جديدة</button>'+
+        (me?'':'<button class="btn danger sm" data-deluser="'+u.id+'">حذف</button>')+
+      '</div></td></tr>';
+  }).join('');
+  $$('[data-perm]').forEach(function(b){b.onclick=function(){changePerm(b.dataset.perm);};});
+  $$('[data-pass]').forEach(function(b){b.onclick=function(){resetPass(b.dataset.pass);};});
+  $$('[data-deluser]').forEach(function(b){b.onclick=function(){delUser(b.dataset.deluser);};});
+}
+function changePerm(id){
+  var u=state.users.find(function(x){return x.id===id;});if(!u)return;
+  var v=prompt('الصلاحية لـ '+u.name+':\nاكتب رقم:\n1 = أدمن\n2 = تعديل كامل\n3 = مشاهدة بس\n4 = إضافة بس', u.perm==='admin'?'1':u.perm==='edit'?'2':u.perm==='view'?'3':'4');
+  if(!v)return;
+  var map={'1':'admin','2':'edit','3':'view','4':'add'};
+  if(!map[v]){alert('اكتب 1 أو 2 أو 3 أو 4');return;}
+  if(u.perm==='admin'&&map[v]!=='admin'&&state.users.filter(function(x){return x.perm==='admin';}).length<2){alert('لازم يفضل أدمن واحد على الأقل');return;}
+  u.perm=map[v];save();renderUsers();alert('اتغيّرت صلاحية '+u.name+' لـ '+PERM_LABEL[u.perm]);
+}
+async function resetPass(id){
+  var u=state.users.find(function(x){return x.id===id;});if(!u)return;
+  var p=prompt('كلمة السر الجديدة لـ '+u.name+' (4 حروف أو أرقام على الأقل):');
+  if(!p)return;
+  if(p.length<4){alert('قصيرة جداً');return;}
+  u.salt=rnd();u.hash=await sha256(p+u.salt);save();
+  alert('اتغيّرت كلمة سر '+u.name);
+}
+function delUser(id){
+  var u=state.users.find(function(x){return x.id===id;});if(!u)return;
+  if(u.perm==='admin'&&state.users.filter(function(x){return x.perm==='admin';}).length<2){alert('مينفعش تمسح آخر أدمن');return;}
+  if(!confirm('تحذف حساب «'+u.name+'»؟ البيانات مش هتتأثر.'))return;
+  state.users=state.users.filter(function(x){return x.id!==id;});save();renderUsers();
+}
+async function addUser(){
+  var name=$('#u-name').value.trim(), user=$('#u-user').value.trim().toLowerCase(), pass=$('#u-pass').value, perm=$('#u-perm').value;
+  if(!name)return alert('اكتب الاسم');
+  if(user.length<3)return alert('اسم الحساب 3 حروف على الأقل');
+  if(state.users.some(function(x){return x.username===user;}))return alert('اسم الحساب ده مستخدم');
+  if(pass.length<4)return alert('كلمة السر 4 حروف أو أرقام على الأقل');
+  var salt=rnd();
+  state.users.push({id:uid(),username:user,name:name,salt:salt,hash:await sha256(pass+salt),perm:perm,createdAt:Date.now()});
+  save();
+  $('#u-name').value='';$('#u-user').value='';$('#u-pass').value='';$('#u-perm').value='edit';
+  renderUsers();
+  alert('اتضاف الحساب: '+user+' — قوله اسم الحساب وكلمة السر.');
+}
+async function changeMyPass(){
+  var cur=$('#mp-cur').value, np=$('#mp-new').value;
+  if(!currentUser)return;
+  var h=await sha256(cur+currentUser.salt);
+  if(h!==currentUser.hash)return alert('كلمة السر الحالية غلط');
+  if(np.length<4)return alert('كلمة السر الجديدة 4 حروف أو أرقام على الأقل');
+  currentUser.salt=rnd();currentUser.hash=await sha256(np+currentUser.salt);save();
+  $('#mp-cur').value='';$('#mp-new').value='';
+  alert('اتغيّرت كلمة السر.');
+}
+</script>

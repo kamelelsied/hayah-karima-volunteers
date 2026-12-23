@@ -1,4 +1,4 @@
-var CACHE='hk-vol-2027-v1';
+var CACHE='hk-vol-2027-v2';
 var FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){
   self.skipWaiting();

@@ -204,6 +204,17 @@ body.perm-view .eval-scroll input[type=number],body.perm-view #score-list input{
 .av{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;display:inline-block;text-align:center;line-height:30px;font-size:14px;background:#eef1f3;flex:0 0 auto}
 .av-lg{width:46px;height:46px;line-height:46px;font-size:20px}
 .ph-none{color:#9aa9b0}
+
+/* ===== watermark ===== */
+body::before{content:"";position:fixed;inset:0;background:url(logo.png) center 42%/min(62vw,520px) no-repeat;opacity:.05;pointer-events:none;z-index:0}
+header.top, nav.tabs, main{position:relative;z-index:1}
+@media print{
+  body::before{display:none}
+  #print-area{position:relative}
+  #print-area::before{content:"";position:absolute;inset:0;background:url(logo.png) center 40%/60% no-repeat;opacity:.08;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#print-area .logo-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+#print-area .logo-head img{height:46px}
 </style>
 </head>
 <body>
@@ -261,7 +272,7 @@ body.perm-view .eval-scroll input[type=number],body.perm-view #score-list input{
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <div class="logo">🤝</div>
+      <img src="logo.png" alt="" style="height:44px;width:44px;object-fit:contain;background:rgba(255,255,255,.9);border-radius:12px;padding:2px">
       <div>
         <h1>متطوعين حياة كريمة – حي غرب 2027</h1>
         <p>سجل المتطوعين والتقييم الشهري · مؤسسة حياة كريمة – الإسكندرية</p>
@@ -479,7 +490,7 @@ body.perm-view .eval-scroll input[type=number],body.perm-view #score-list input{
     </div>
   </section>
 
-  <div class="foot">نسخة 5 · متطوعين حياة كريمة – حي غرب 2027 · يعمل بدون إنترنت</div>
+  <div class="foot">نسخة 7 · متطوعين حياة كريمة – حي غرب 2027 · يعمل بدون إنترنت</div>
 </main>
 
 </div><!-- /app -->
@@ -571,7 +582,7 @@ body.perm-view .eval-scroll input[type=number],body.perm-view #score-list input{
 /* ===== ثوابت ===== */
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var ROLES=['دخل الحي','متتطوع','مسئول ملف المتطوعين','مسئول ملف الحالات الانسانيه','مسئول ميديا','مسئول متابعه','فريق ميديا'];
-var DEF_SHIAKHAS=['الورديان','كرموز','غيط العنب','المظلات','القباري','المكس','الدخيلة','رأس التين'];
+var DEF_SHIAKHAS=['الورديان','كرموز','غيط العنب','المظلات','القباري','المكس','الدخيلة','رأس التين','نجع العرب','المتراس','الاسناوي','كفر عشري'];
 var KEY='hk_volunteers_2027_v1';
 var DEMO={"vols":[{"name":"دعاء عبد العزيز شلبي","nid":"28604020231813","phone":"01262819482","role":"متتطوع","shiakha":"كرموز"},{"name":"دعاء عبد العزيز أبو زيد","nid":"29106040299744","phone":"01090937865","role":"فريق ميديا","shiakha":"رأس التين"},{"name":"دعاء سليمان الطحاوي","nid":"29605080239457","phone":"01119487574","role":"متتطوع","shiakha":"كرموز"},{"name":"كريم رمضان شلبي","nid":"29006050290112","phone":"01501895559","role":"متتطوع","shiakha":"رأس التين"},{"name":"دعاء الحسيني الطحاوي","nid":"28702090287672","phone":"01004974650","role":"فريق ميديا","shiakha":"رأس التين"},{"name":"سارة السيد الشامي","nid":"28808020245754","phone":"01223667127","role":"متتطوع","shiakha":"الدخيلة"},{"name":"ياسمين علي عويس","nid":"28907280255611","phone":"01556321223","role":"متتطوع","shiakha":"المظلات"},{"name":"أحمد مصطفى الرفاعي","nid":"30303090256197","phone":"01026859952","role":"دخل الحي","shiakha":"الورديان"},{"name":"إيمان سليمان الرفاعي","nid":"30207130275360","phone":"01517603137","role":"متتطوع","shiakha":"غيط العنب"},{"name":"كريم حسين الشامي","nid":"28602010234781","phone":"01059013962","role":"فريق ميديا","shiakha":"القباري"},{"name":"سارة عبد العزيز الغزالي","nid":"30002040289965","phone":"01577412154","role":"متتطوع","shiakha":"رأس التين"},{"name":"خالد جاد الجندي","nid":"30101070296549","phone":"01228084148","role":"متتطوع","shiakha":"المكس"},{"name":"أيمن السيد الغزالي","nid":"29209180292360","phone":"01239336338","role":"متتطوع","shiakha":"رأس التين"},{"name":"سارة جاد عبد العال","nid":"28505160252464","phone":"01195755131","role":"متتطوع","shiakha":"المظلات"},{"name":"أمل فتحي الغزالي","nid":"29108200210314","phone":"01551163726","role":"متتطوع","shiakha":"المكس"},{"name":"مصطفى الحسيني النجار","nid":"29708130223917","phone":"01122029729","role":"متتطوع","shiakha":"رأس التين"},{"name":"بيشوي سليمان الغزالي","nid":"28909180231467","phone":"01001826330","role":"متتطوع","shiakha":"القباري"},{"name":"وليد علي الكومي","nid":"29210110252491","phone":"01520579868","role":"فريق ميديا","shiakha":"غيط العنب"},{"name":"ياسمين السيد الكومي","nid":"30101280282117","phone":"01190222791","role":"متتطوع","shiakha":"الورديان"},{"name":"منى صلاح الكومي","nid":"30109160227385","phone":"01033401878","role":"متتطوع","shiakha":"الورديان"},{"name":"عبد الله سليمان عويس","nid":"28708110292820","phone":"01147887838","role":"متتطوع","shiakha":"القباري"},{"name":"أيمن رمضان عويس","nid":"29108050278268","phone":"01067513613","role":"متتطوع","shiakha":"القباري"},{"name":"يوسف عبد الرحمن عويس","nid":"28912210269996","phone":"01142731672","role":"مسئول ميديا","shiakha":"المظلات"},{"name":"هشام جاد شلبي","nid":"30107110279020","phone":"01155150587","role":"متتطوع","shiakha":"رأس التين"},{"name":"رمضان محمد شلبي","nid":"29509200258400","phone":"01013114402","role":"مسئول ملف الحالات الانسانيه","shiakha":"القباري"},{"name":"عبد الله السيد الرفاعي","nid":"29811270252378","phone":"01528897514","role":"مسئول ملف المتطوعين","shiakha":"الورديان"},{"name":"يوسف جاد الجندي","nid":"29802090212751","phone":"01041931417","role":"متتطوع","shiakha":"الورديان"},{"name":"منى رمضان شلبي","nid":"29310050217076","phone":"01112402344","role":"متتطوع","shiakha":"المظلات"},{"name":"طارق مصطفى الكومي","nid":"29005120212975","phone":"01200088387","role":"مسئول متابعه","shiakha":"المظلات"},{"name":"أيمن مصطفى الشرقاوي","nid":"29811160299441","phone":"01584335326","role":"متتطوع","shiakha":"المكس"}],"evals":[[8,9,8,9,8,8,9,7,9,8,9,8],[8,8,7,9,6,6,8,8,8,6,7,9],[7,9,6,8,9,9,8,8,8,6,8,8],[10,7,10,9,7,8,10,10,7,7,10,7],[8,9,10,9,9,9,8,8,10,7,9,10],[6,9,7,7,9,9,9,9,9,8,9,6],[7,7,7,8,7,6,7,6,7,7,null,null],[8,8,8,8,8,8,8,8,6,9,6,7],[10,10,8,10,8,10,10,10,10,9,10,10],[8,8,6,7,9,7,9,8,9,8,8,9],[9,8,7,8,7,10,8,10,9,9,8,10],[8,7,8,6,7,6,8,7,5,7,7,7],[10,8,8,8,9,7,9,10,9,10,10,9],[8,7,5,8,7,8,7,5,7,6,null,null],[8,6,9,8,9,7,7,9,9,8,6,8],[9,8,9,8,6,7,9,8,9,7,8,8],[9,9,10,9,9,8,9,9,9,8,10,10],[7,8,6,8,5,7,7,7,8,6,8,7],[9,10,9,10,10,8,8,8,7,9,7,8],[8,7,8,6,5,8,5,8,7,6,7,7],[8,8,7,8,7,7,7,9,8,7,null,null],[10,10,10,8,10,10,10,10,10,10,8,10],[7,7,8,5,7,8,7,6,8,8,6,7],[10,10,10,8,9,10,9,10,10,10,10,10],[9,9,7,9,9,7,9,9,10,9,9,9],[9,8,8,9,8,7,6,8,9,8,7,8],[7,8,7,5,8,5,8,5,8,8,8,8],[9,9,7,10,10,10,9,9,9,9,null,null],[9,7,8,7,7,10,9,7,8,9,10,9],[10,9,9,10,8,9,9,9,9,8,10,10]]};
 var state=null, editingId=null, evalMode='all', evalMonth=0;
@@ -594,6 +605,20 @@ function load(){
   if(!state||!state.volunteers){state={volunteers:[],shiakhas:DEF_SHIAKHAS.slice(),updatedAt:Date.now(),seeded:true};seedDemo();save();}
   if(!state.shiakhas||!state.shiakhas.length)state.shiakhas=DEF_SHIAKHAS.slice();
   if(!Array.isArray(state.users))state.users=[];
+  migrateShiakhas();
+}
+function migrateShiakhas(){
+  // القايمة القديمة تفضل زي ما هي، والجديد بيتضاف عليها
+  var changed=false, merged=(state.shiakhas||[]).slice();
+  DEF_SHIAKHAS.forEach(function(s){if(merged.indexOf(s)<0){merged.push(s);changed=true;}});
+  if(!merged.length){merged=DEF_SHIAKHAS.slice();changed=true;}
+  state.shiakhas=merged;
+  if(changed)save();
+}
+function legacyShiakhas(){
+  var out=[];
+  state.volunteers.forEach(function(v){if(v.shiakha&&state.shiakhas.indexOf(v.shiakha)<0&&out.indexOf(v.shiakha)<0)out.push(v.shiakha);});
+  return out;
 }
 function save(){state.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert('مش قادر أحفظ — مساحة التخزين مليانة أو المتصفح في وضع خاص.');}}
 function seedDemo(){
@@ -708,7 +733,7 @@ function fillSelects(){
   $('#i-role').innerHTML='<option value="">— اختار —</option>'+ROLES.map(function(r){return '<option>'+esc(r)+'</option>';}).join('');
   $('#i-shiakha').innerHTML='<option value="">— اختار —</option>'+state.shiakhas.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
   $('#f-role').innerHTML='<option value="">كل الصفات</option>'+ROLES.map(function(r){return '<option>'+esc(r)+'</option>';}).join('');
-  $('#f-shiakha').innerHTML='<option value="">كل الشياخات</option>'+state.shiakhas.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+  $('#f-shiakha').innerHTML='<option value="">كل الشياخات</option>'+state.shiakhas.map(function(s){return '<option>'+esc(s)+'</option>';}).join('')+legacyShiakhas().map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
 }
 function openModal(id){
   if(id&&!can('write'))return;
@@ -720,6 +745,9 @@ function openModal(id){
   $('#i-nid').value=v?v.nid:'';
   $('#i-phone').value=v?(v.phone||''):'';
   $('#i-role').value=v?(v.role||''):'';
+  if(v&&v.shiakha&&state.shiakhas.indexOf(v.shiakha)<0){
+    $('#i-shiakha').innerHTML+='<option value="'+esc(v.shiakha)+'">'+esc(v.shiakha)+' (قديمة)</option>';
+  }
   $('#i-shiakha').value=v?(v.shiakha||''):'';
   $('#i-notes').value=v?(v.notes||''):'';
   $$('.field').forEach(function(f){f.classList.remove('err');});
@@ -966,7 +994,7 @@ function printList(){
     var a=avgOf(v);
     return '<tr><td>'+ar(i+1)+'</td><td>'+(phHas(v.id,'p')?'<img src="'+PH[v.id].p+'" style="width:38px;height:46px;object-fit:cover;border-radius:4px">':'')+'</td><td>'+esc(v.name)+'</td><td style="direction:ltr">'+esc(v.nid)+'</td><td style="direction:ltr">'+esc(v.phone||'')+'</td><td>'+esc(v.role||'')+'</td><td>'+esc(v.shiakha||'')+'</td><td>'+(a==null?'':ar(a))+'</td><td>'+esc(v.notes||'')+'</td></tr>';
   }).join('');
-  $('#print-area').innerHTML='<h2>متطوعين حياة كريمة – حي غرب 2027</h2><div class="sub">مؤسسة حياة كريمة – الإسكندرية · عدد المتطوعين: '+ar(list.length)+' · تاريخ الطباعة: '+new Date().toLocaleDateString('ar-EG')+'</div>'+
+  $('#print-area').innerHTML='<div class="logo-head"><img src="logo.png" alt=""></div><h2>متطوعين حياة كريمة – حي غرب 2027</h2><div class="sub">مؤسسة حياة كريمة – الإسكندرية · عدد المتطوعين: '+ar(list.length)+' · تاريخ الطباعة: '+new Date().toLocaleDateString('ar-EG')+'</div>'+
     '<table><thead><tr><th>م</th><th>الصورة</th><th>الاسم</th><th>الرقم القومي</th><th>الموبايل</th><th>الصفة</th><th>الشياخة</th><th>المتوسط</th><th>ملاحظات</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div class="sign"><span>مسئول ملف المتطوعين: ................................</span><span>التاريخ: ................................</span></div>';
   if(window.HKApp&&window.HKApp.printPage){try{window.HKApp.printPage();return;}catch(e){}}
@@ -1366,7 +1394,7 @@ function printGallery(){
   for(var i=0;i<cells.length;i+=4){
     rows+='<tr>'+cells.slice(i,i+4).join('')+'</tr>';
   }
-  $('#print-area').innerHTML='<h2>صور متطوعين حياة كريمة – حي غرب 2027</h2><div class="sub">عدد اللي عندهم صور: '+ar(list.length)+' · تاريخ الطباعة: '+new Date().toLocaleDateString('ar-EG')+'</div>'+
+  $('#print-area').innerHTML='<div class="logo-head"><img src="logo.png" alt=""></div><h2>صور متطوعين حياة كريمة – حي غرب 2027</h2><div class="sub">عدد اللي عندهم صور: '+ar(list.length)+' · تاريخ الطباعة: '+new Date().toLocaleDateString('ar-EG')+'</div>'+
     (rows?'<table style="width:100%;border-collapse:collapse">'+rows+'</table>':'<p style="text-align:center">مفيش صور مسجّلة.</p>');
   if(window.HKApp&&window.HKApp.printPage){try{window.HKApp.printPage();return;}catch(e){}}
   window.print();

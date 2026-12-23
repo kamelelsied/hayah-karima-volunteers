@@ -1,5 +1,5 @@
-var CACHE='hk-vol-2027-v5';
-var FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+var CACHE='hk-vol-2027-v7';
+var FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo.png'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}));
